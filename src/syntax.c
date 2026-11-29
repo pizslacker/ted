@@ -332,7 +332,7 @@ void editorSelectSyntaxHighlight(void) {
     if (E.filename != NULL) {
         const char *slash = strrchr(E.filename, '/');
         const char *base = slash ? slash + 1 : E.filename;
-        char *ext = strrchr(base, '.');
+        const char *ext = strrchr(base, '.');
 
         for (unsigned int j = 0; j < HLDB_ENTRIES; j++) {
             struct editorSyntax *s = &HLDB[j];
