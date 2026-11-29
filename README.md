@@ -25,37 +25,53 @@ Minimal, zero-dependency terminal text editor written in C99 using raw `termios`
 <details>
      <summary><b>Features</b></summary>
 
-    - **Zero External Dependencies**:<br/>Built purely on standard C99 and POSIX (termios, ioctl, sigaction)—no ncurses or third-party libraries required.
+    - Zero External Dependencies:
+    Built purely on standard C99 and POSIX (termios, ioctl, sigaction)—no ncurses or third-party libraries required.
     
-    - **Matching Bracket Highlighting**:<br/>Automatically highlights matching `( )`, `[ ]`, and `{ }` delimiters under the cursor while ignoring brackets inside strings and comments.
+    - Matching Bracket Highlighting*
+    Automatically highlights matching `( )`, `[ ]`, and `{ }` delimiters under the cursor while ignoring brackets inside strings and comments.
     
-    - **Status Bar Readouts & `+LINE` Startup Jump**:<br/>Displays active filetype, 1-based line and visual column (Ln Y/Total, Col X), and live selection counts ((N chars sel) / (N lines sel)), plus +LINE startup jumping (ted +42 src/main.c).
+    - Status Bar Readouts & `+LINE` Startup Jump:
+    Displays active filetype, 1-based line and visual column (Ln Y/Total, Col X), and live selection counts ((N chars sel) / (N lines sel)), plus +LINE startup jumping (ted +42 src/main.c).
     
-    - **Modularized Codebase (`src/`)**:<br/>Split single-file `ted.c` into `src/ted.h` and 7 focused translation units (`main.c`, `terminal.c`, `syntax.c`, `buffer.c`, `edit.c`, `fileio.c`, and `render.c`).
+    - Modularized Codebase (`src/`):
+    Split single-file `ted.c` into `src/ted.h` and 7 focused translation units (`main.c`, `terminal.c`, `syntax.c`, `buffer.c`, `edit.c`, `fileio.c`, and `render.c`).
     
-    - **Crash-Safe Atomic Saves & Save Hygiene**:<br/>Writes atomically via sibling mkstemp() + fsync() + rename() while preserving file permissions (st_mode) and symlink targets, warns before overwriting externally modified files (st_mtime), and optionally strips trailing whitespace (trim_trailing_whitespace).
+    - Crash-Safe Atomic Saves & Save Hygiene:
+    Writes atomically via sibling mkstemp() + fsync() + rename() while preserving file permissions (st_mode) and symlink targets, warns before overwriting externally modified files (st_mtime), and optionally strips trailing whitespace (trim_trailing_whitespace).
     
-    - **Runtime Configuration (`~/.tedrc` & `Ctrl-R`)**:<br/>Customize tab width, auto-indentation, line numbers, quit confirmations, and ANSI syntax colors via `~/.tedrc` or `$XDG_CONFIG_HOME/ted/tedrc`, and reload changes live with `Ctrl-R`.
+    - Runtime Configuration (`~/.tedrc` & `Ctrl-R`):
+    Customize tab width, auto-indentation, line numbers, quit confirmations, and ANSI syntax colors via `~/.tedrc` or `$XDG_CONFIG_HOME/ted/tedrc`, and reload changes live with `Ctrl-R`.
     
-    - **Visual Selection & Range Clipboard (`Shift+Arrow`, Mouse Drag, `Ctrl-C/X/V`)**:<br/>Select arbitrary character or multi-line spans using `Shift+Arrow keys` or left-button mouse drag, copy (`Ctrl-C`), cut (`Ctrl-X`), and paste (`Ctrl-V`) with full atomic undo/redo support.
+    - **Visual Selection & Range Clipboard (`Shift+Arrow`, Mouse Drag, `Ctrl-C/X/V`)**:
+    Select arbitrary character or multi-line spans using `Shift+Arrow keys` or left-button mouse drag, copy (`Ctrl-C`), cut (`Ctrl-X`), and paste (`Ctrl-V`) with full atomic undo/redo support.
     
-    - **XTerm SGR Mouse Support**:<br/>Click anywhere in the text viewport to position the cursor (with full tab-stop and gutter awareness) and scroll smoothly using the mouse wheel.
+    - **XTerm SGR Mouse Support**:
+    Click anywhere in the text viewport to position the cursor (with full tab-stop and gutter awareness) and scroll smoothly using the mouse wheel.
     
-    - **Multi-Language Syntax Highlighting & Shebang Detection**:<br/>Highlights keywords, directives, built-in types, strings, character literals, numbers (decimal, float, hex), and single-line or multi-line comments across C/C++, Python, Shell/Bash, Makefile, Rust, Go, and Zig—plus automatic `#!` shebang detection for extensionless scripts.
+    - **Multi-Language Syntax Highlighting & Shebang Detection**:
+    Highlights keywords, directives, built-in types, strings, character literals, numbers (decimal, float, hex), and single-line or multi-line comments across C/C++, Python, Shell/Bash, Makefile, Rust, Go, and Zig—plus automatic `#!` shebang detection for extensionless scripts.
     
-    - **Incremental Search (`Ctrl-F`)**:<br/>Searches the buffer live as you type, cycles forward/backward across matches with arrow keys, and restores your original cursor and scroll position on Esc.
+    - **Incremental Search (`Ctrl-F`)**:
+    Searches the buffer live as you type, cycles forward/backward across matches with arrow keys, and restores your original cursor and scroll position on Esc.
     
-    - **Atomic Undo / Redo (`Ctrl-Z` / `Ctrl-Y`)**:<br/>Reverses and replays character edits, word deletions, line splits, and line joins while keeping dirty-buffer status synchronized with disk saves.
+    - **Atomic Undo / Redo (`Ctrl-Z` / `Ctrl-Y`)**:
+    Reverses and replays character edits, word deletions, line splits, and line joins while keeping dirty-buffer status synchronized with disk saves.
     
-    - **Smart Indentation & Soft Tabs**:<br/>Preserves leading indentation on Enter, adds an extra 4-space indent after `{`, and supports 4-space Tab alignment and Shift-Tab outdentation.
+    - **Smart Indentation & Soft Tabs**:
+    Preserves leading indentation on Enter, adds an extra 4-space indent after `{`, and supports 4-space Tab alignment and Shift-Tab outdentation.
     
-    - **Dynamic Line-Number Gutter**:<br/>Scales automatically with total file line count.
+    - **Dynamic Line-Number Gutter**:
+    Scales automatically with total file line count.
     
-    - **Line Manipulation (`Ctrl-D`, `Ctrl-K`, `Ctrl-U`)**:<br/>Duplicate the current line, cut it into an internal clipboard, and paste it below the cursor with full undo/redo support.
+    - **Line Manipulation (`Ctrl-D`, `Ctrl-K`, `Ctrl-U`)**:
+    Duplicate the current line, cut it into an internal clipboard, and paste it below the cursor with full undo/redo support.
     
-    - **Headless C Unit Test Suite (`tests/test_ted.c`)**:<br/>Added a standalone unit test runner covering tab-to-render coordinate mapping, smart auto-indentation, visual selection range cut/paste, multi-line block indent/outdent, 7-language syntax and #! shebang detection, string/comment-aware bracket matching, ~/.tedrc config validation, and atomic save trailing-whitespace trimming.
+    - **Headless C Unit Test Suite (`tests/test_ted.c`)**:
+    Added a standalone unit test runner covering tab-to-render coordinate mapping, smart auto-indentation, visual selection range cut/paste, multi-line block indent/outdent, 7-language syntax and #! shebang detection, string/comment-aware bracket matching, ~/.tedrc config validation, and atomic save trailing-whitespace trimming.
     
-    - **Build & Sanitizer Targets (`Makefile`)**:<br/>Added make check and make sanitize (compiling and running the test suite under -fsanitize=address,undefined with -Wall -Wextra -Werror -pedantic).
+    - **Build & Sanitizer Targets (`Makefile`)**:
+    Added make check and make sanitize (compiling and running the test suite under -fsanitize=address,undefined with -Wall -Wextra -Werror -pedantic).
 </details>
 
 ![TED-splash-0.7.0](images/TED-splash.png)
