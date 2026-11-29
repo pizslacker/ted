@@ -4,6 +4,7 @@ ted \- minimal zero-dependency terminal text editor
 .SH SYNOPSIS
 .B ted
 .RI [ OPTION ]...
+.RI [ +LINE ]
 .RI [ FILE ]
 .SH DESCRIPTION
 .B ted
@@ -19,11 +20,19 @@ does not exist yet); otherwise, it starts with an empty buffer and displays a ce
 .PP
 Features include multi-language syntax highlighting (C/C++, Python, Shell/Bash, Makefile, Rust, Go, and Zig) with automatic
 .B #!
-shebang detection, matching bracket and parenthesis highlighting, incremental search, visual text selection with range clipboard operations, an atomic undo/redo command stack, smart auto-indentation after opening braces, single-line and multi-line block indentation/outdentation, line duplication and cut/paste, XTerm SGR mouse click/drag/wheel support, a dynamic line-number gutter, runtime configuration via
+shebang detection, matching bracket and parenthesis highlighting, incremental search, visual text selection with range clipboard operations, an atomic undo/redo command stack, smart auto-indentation after opening braces, single-line and multi-line block indentation/outdentation, line duplication and cut/paste, XTerm SGR mouse click/drag/wheel support, a dynamic line-number gutter, status bar cursor column and selection counters, crash-safe atomic file saves, runtime configuration via
 .IR ~/.tedrc ,
 and live terminal window resizing via
 .BR SIGWINCH .
 .SH OPTIONS
+.TP
+.BI + LINE
+Jump directly to 1-based
+.I LINE
+upon opening
+.IR FILE ,
+centering the line vertically in the viewport (for example,
+.BR "ted +42 src/main.c" ).
 .TP
 .BI \-c " FILE" "\fR, \fP" \-\-config " FILE"
 Load runtime configuration from
@@ -38,12 +47,16 @@ Output version information and exit.
 .TP
 .B \-\-
 Terminate option parsing. Useful when opening a file whose name begins with
-.BR \- .
+.BR \- " or " + .
 .SH KEYBINDINGS & MOUSE
 .SS File & Application Control
 .TP
 .B Ctrl-S
-Save the current buffer to disk. Prompts for a filename if the buffer has not been named yet.
+Save the current buffer atomically to disk via a sibling temporary file,
+.BR fsync (2),
+and
+.BR rename (2)
+while preserving file permissions and symlink targets. Prompts for confirmation if the file was modified on disk externally since it was opened or last saved, and prompts for a filename if the buffer is unnamed.
 .TP
 .B Ctrl-R
 Reload the active configuration file
@@ -79,7 +92,7 @@ Prompt for a 1-based line number and jump directly to that line, centering it ve
 Move the cursor one character or line at a time, wrapping across line boundaries at the start and end of lines. Clears any active visual selection.
 .TP
 .B Shift+Arrow Keys
-Start or extend a visual selection character-by-character or line-by-line, highlighting the selected range in reverse video.
+Start or extend a visual selection character-by-character or line-by-line, highlighting the selected range in reverse video and displaying the active character or line count on the status bar.
 .TP
 .B Esc
 Clear the current visual selection.
@@ -168,6 +181,8 @@ if
 .B XDG_CONFIG_HOME
 is unset)
 .PP
+A commented sample configuration file is installed at
+.IR /usr/local/share/doc/ted/tedrc.example .
 Blank lines and comments starting with
 .B #
 or
@@ -194,6 +209,11 @@ Enable automatic indentation on
 .TP
 .BI line_numbers " = true"
 Display the left-hand line-number gutter (boolean).
+.TP
+.BI trim_trailing_whitespace " = false"
+Strip trailing spaces and tabs from all lines when saving via
+.B Ctrl-S
+(boolean).
 .TP
 .BI quit_times " = 2"
 Extra
@@ -276,6 +296,10 @@ Default per-user configuration file.
 .I $XDG_CONFIG_HOME/ted/tedrc
 Fallback XDG configuration path (defaults to
 .IR ~/.config/ted/tedrc ).
+.TP
+.I /usr/local/share/doc/ted/tedrc.example
+Commented example configuration file installed by
+.BR "make install" .
 .SH EXIT STATUS
 .TP
 .B 0
@@ -286,7 +310,9 @@ or
 .BR \-\-version .
 .TP
 .B 1
-An invalid command-line option was passed, the target path is a directory or inaccessible, or a fatal terminal or file I/O error occurred.
+An invalid command-line option or
+.BI + LINE
+value was passed, the target path is a directory or inaccessible, or a fatal terminal or file I/O error occurred.
 .SH AUTHOR
 Written by k!M (pizslacker).
 .SH SEE ALSO
