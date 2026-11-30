@@ -45,3 +45,14 @@ make sanitize
 3. Run `make check`, `make sanitize`, and `man --warnings -E UTF-8 -l ted.1 > /dev/null`.
 
 4. Open a pull request with a concise bulleted summary of your changes.
+
+### Reporting Issues
+
+When reporting a bug, please include:
+- Your OS, terminal emulator, and compiler version (`gcc --version` or `clang --version`).
+- Steps or a minimal binary sample to reproduce the issue.
+- Output from a `make sanitize` build if reporting a crash or memory issue.
+
+### License
+
+By contributing to hexED, you agree that your contributions will be licensed under the GNU General Public License v3.0 (GPLv3).
