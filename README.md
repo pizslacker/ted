@@ -11,6 +11,19 @@ Minimal, zero-dependency terminal text editor written in C99 using raw `termios`
 
   TinyEDitor  v1.0.0
 ```
+
+## Usage
+```Bash
+./ted [OPTION]... [FILE]
+```
+
+Options:
+
+  - `-h`, `--help` — Display usage summary and keybinding reference
+  - `-v`, `--version` — Display version information
+  - -- — End option parsing (useful for opening filenames starting with -)
+
+
 ### Supported languages
 | LanguageMatched | Filenames / Extensions | Shebang Fallback | Comments |
 | :--- | :---: | :---: | ---: |
@@ -63,16 +76,6 @@ Minimal, zero-dependency terminal text editor written in C99 using raw `termios`
 ```Bash
 make
 ```
-#### Run
-```Bash
-./ted [OPTION]... [FILE]
-```
-
-Options:
-
-  - `-h`, `--help` — Display usage summary and keybinding reference
-  - `-v`, `--version` — Display version information
-  - -- — End option parsing (useful for opening filenames starting with -)
 
 ### System-Wide Installation
 Installs the ted binary to `/usr/local/bin/ted` and the manpage to `/usr/local/share/man/man1/ted.1`:
